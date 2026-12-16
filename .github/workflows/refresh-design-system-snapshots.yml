@@ -51,7 +51,7 @@ jobs:
     needs: check
     if: needs.check.outputs.eligible == 'true'
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
     permissions:
       contents: write # commit the new snapshots to the pull request
     outputs:
