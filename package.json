@@ -15,7 +15,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@graftwork/ui": "2.10.0",
+    "@graftwork/ui": "2.12.0",
     "lucide-react": "1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
