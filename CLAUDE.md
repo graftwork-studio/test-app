@@ -57,7 +57,7 @@ Map Figma components to code by matching names. A Figma component called `Button
 | Switch | `isSelected`, `isDisabled`, `label` |
 | Tabs | `orientation`: horizontal, vertical · `TabPanel` · Tab `orientation`, `isSelected`, `isDisabled`, `label` |
 | Textarea | same as Input |
-| Toast | `variant`: info, success, warning, error · `title`, `description`, `showDescription` |
+| Toast | `variant`: info, success, warning, error · `title`, `description`, `showDescription`, `action` |
 | Toggle | `variant`: ghost, secondary · `size`: sm, md, lg · `isSelected`, `isDisabled`, `children` |
 | Tooltip | `children` |
 | Field | `orientation`: vertical, horizontal, responsive · `isInvalid` · `label`, `description`, `showDescription` · FieldSet `legend` |
@@ -98,7 +98,7 @@ Where Figma and code differ:
 - **Slots:** Figma can't take a component as a property. `startAddon`, `endAddon`, `action`, `icon` and `showShortcut` show or hide a slot, and `startAddonText` and `endAddonText` hold its text. In code, pass the content itself (`shortcut`, `startAddon`, `action`). AppShell's `showSidebarEnd` is its `sidebarEnd` slot and AppShellHeader's `showActions` is `actions`; AuthLayout's `showBrand`, `showFooter` and `showAside` are `brand`, `footer` and `aside`. AppShell's `variant` and `state` are set on the Sidebar you pass in.
 - **Avatar:** `initials` come from `name` in code. Add a photo in Figma as an image fill; in code it's `src`.
 - **Breadcrumb:** `isCurrent` means the item has no `href` in code.
-- **Toast:** pass `title`, `description` and `variant` to `toast()`, with one `<Toaster />` in the app.
+- **Toast:** pass `title`, `description`, `variant` and `action` to `toast()`, with one `<Toaster />` in the app. A toast with an action stays until it's dismissed.
 - **Code only:** Slider's two-thumb range and Tooltip's `placement`.
 - **QrCode:** Figma shows a sample code; in code the modules are drawn from `value`. Its accessible name, `label`, is set in code.
 - **Set in code:** ToggleGroup's vertical `orientation` and `selectionMode`, Sidebar's `collapsible` behaviour (Figma shows `state`: expanded, collapsed) and CommandDialog, which is Command inside a modal.
