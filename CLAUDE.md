@@ -15,7 +15,7 @@ Map Figma components to code by matching names. A Figma component called `Button
 
 | Figma component | Code |
 | --- | --- |
-| Button | `variant`: primary, secondary, ghost, destructive · `size`: sm, md, lg |
+| Button | `variant`: primary, secondary, ghost, destructive · `size`: sm, md, lg · `state`: default, hover, focus, disabled |
 | Input | `label`, `description`, `placeholder`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired` |
 | Select | same as Input; options are `SelectItem` |
 | Card | CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
@@ -95,11 +95,12 @@ Where Figma and code differ:
 
 - **Labels:** `label` on Checkbox, Radio and Switch is `children` in code. On Toggle, Badge, Kbd, Label and Tooltip, `children` is the text.
 - **Layers, not props:** `DialogTitle`, `SheetTitle`, `PopoverTitle`, `TabPanel` and similar are the matching code components. Accordion's `title` and `content` are AccordionTrigger and AccordionContent. Collapsible's `trigger` and `content` are CollapsibleTrigger and CollapsibleContent.
-- **Slots:** Figma can't take a component as a property. `startAddon`, `endAddon`, `action`, `icon` and `showShortcut` show or hide a slot, and `startAddonText` and `endAddonText` hold its text. In code, pass the content itself (`shortcut`, `startAddon`, `action`). AppShell's `showSidebarEnd` is its `sidebarEnd` slot and AppShellHeader's `showActions` is `actions`; AuthLayout's `showBrand`, `showFooter` and `showAside` are `brand`, `footer` and `aside`. AppShell's `variant` and `state` are set on the Sidebar you pass in.
+- **Slots:** Figma can't take a component as a property. `startAddon`, `endAddon`, `action`, `icon` and `showShortcut` show or hide a slot, and `startAddonText` and `endAddonText` hold its text. In code, pass the content itself (`shortcut`, `startAddon`, `action`). AppShell's `showSidebarEnd` is its `sidebarEnd` slot, AppShellHeader's `showActions` is its `actions` slot (edit its breadcrumb's text directly), and AuthLayout's `showBrand`, `showFooter` and `showAside` are `brand`, `footer` and `aside`. AppShell's `variant` and `state` are set on the Sidebar you pass in.
 - **Avatar:** `initials` come from `name` in code. Add a photo in Figma as an image fill; in code it's `src`.
 - **Breadcrumb:** `isCurrent` means the item has no `href` in code.
 - **Toast:** pass `title`, `description`, `variant` and `action` to `toast()`, with one `<Toaster />` in the app. A toast with an action stays until it's dismissed.
 - **Code only:** Slider's two-thumb range and Tooltip's `placement`.
+- **Button:** Figma's `state` previews hover, focus and disabled. In code, disabled is `isDisabled` and the others come from interaction. Figma's icon properties are the icons you put inside the button.
 - **QrCode:** Figma shows a sample code; in code the modules are drawn from `value`. Its accessible name, `label`, is set in code.
 - **Set in code:** ToggleGroup's vertical `orientation` and `selectionMode`, Sidebar's `collapsible` behaviour (Figma shows `state`: expanded, collapsed) and CommandDialog, which is Command inside a modal.
 - **Figma helpers:** SidebarMenuButton, CommandItem, QuestionnaireChoice, TraceLine, TraceCollapsible, CalendarDay and CodeBlockLine are their own Figma components so rows can be reused.
@@ -127,5 +128,7 @@ The components already meet the standard. Keep it that way:
 Every pull request runs lint, build, type-check, Playwright journeys with axe, and visual snapshots at 320, 768 and 1280px in light, dark and high contrast. When a change alters how a screen looks, add the `update-snapshots` label to the pull request, download the `visual-snapshots` artifact, check the images and commit them to `tests/__screenshots__`.
 
 The snapshot workflow only runs when the label is added. If you push a change that affects the images, remove the label and add it again.
+
+Renovate brings each design-system release an hour after it's published, because this app is the canary (other apps wait 3 days). To take one sooner, bump `@graftwork/ui` by hand on a branch and add the `update-snapshots` label, because the automatic refresh below only runs on Renovate's branch. Never push commits to a Renovate branch: Renovate then treats it as edited and stops merging it.
 
 Design-system updates are the exception. On Renovate's design-system pull request, a workflow refreshes the snapshots and commits them, because those visual changes are reviewed in the design-system repo. Every other check still has to pass.
