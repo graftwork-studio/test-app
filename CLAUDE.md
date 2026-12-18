@@ -5,7 +5,7 @@ This app is built on the Graftwork design system. These rules apply to every cha
 ## Build only with the design system
 
 - **Use `@graftwork/ui` components** for every control, card, table, chart and theme setting. Don't run `shadcn add` and don't write your own versions of components that exist there. If something is missing, say so: it gets added to `@graftwork/ui` in `graftwork-studio/design-system`, not here.
-- **Use semantic tokens only.** Colours come from the token classes (`text-text-default`, `text-text-secondary`, `bg-surface-raised`, `border-border-default` and so on). Tailwind's default palette has been removed, so classes like `bg-blue-500` don't exist.
+- **Use semantic tokens only.** Colours come from the token classes (`text-text-default`, `text-text-secondary`, `bg-surface-raised`, `border-border-default`, `border-border-control` and so on). Tailwind's default palette has been removed, so classes like `bg-blue-500` don't exist.
 - **No raw colours and no one-off styles.** No hex, rgb or hsl values, no arbitrary colour classes such as `bg-[#2883de]`, no `style` attributes and no new CSS files. Lint fails on all of these.
 - Layout utilities (flex, grid, gap, padding, widths, responsive prefixes) are fine. Spacing uses Tailwind's numeric scale, which is driven by the `space.2xs` token.
 
@@ -37,7 +37,8 @@ Map Figma components to code by matching names. A Figma component called `Button
 | Breadcrumb | BreadcrumbItem `isCurrent`, `children` |
 | Checkbox | `isSelected`, `isIndeterminate`, `isInvalid`, `isDisabled`, `label` · CheckboxGroup `label`, `description`, `errorMessage`, `isRequired`, `isInvalid`, `isDisabled` |
 | Collapsible | `isExpanded`, `isDisabled`, `trigger`, `content` |
-| Combobox | same as Input · ComboboxItem `label`, `isSelected`, `isDisabled` |
+| Combobox | same as Input, plus `startAddon` · ComboboxItem `label`, `isSelected`, `isDisabled` |
+| CountryPicker | same as Input · `priorityCountries` (shows the Suggested section) · CountryPickerItem `flag`, `name`, `code` (alpha-3) |
 | Dialog | `size`: sm, md, lg · `showCloseButton`, `DialogTitle`, `DialogDescription` |
 | DropdownMenu | `selectionMode`: none, single · DropdownMenuItem `variant`: default, destructive, `isSelected`, `isDisabled`, `label`, `shortcut`, `showShortcut`, `hasSubmenu` |
 | Empty | `title`, `description`, `icon`, `action` |
