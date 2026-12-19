@@ -17,13 +17,24 @@ test("the design-system stylesheet and Geist are loaded", async ({ page }) => {
       fontFamily: getComputedStyle(document.body).fontFamily,
       geistLoaded: document.fonts.check('1rem "Geist Variable"'),
       buttonRadius: getComputedStyle(document.querySelector('[data-slot="button"]') as Element).borderRadius,
+      radiusToken: (() => {
+        // Resolve the design system's radius token to pixels, so this check
+        // follows corner changes in new releases instead of pinning a value.
+        const probe = document.createElement("div");
+        probe.style.borderRadius = "var(--gw-radius-lg)";
+        document.body.append(probe);
+        const radius = getComputedStyle(probe).borderRadius;
+        probe.remove();
+        return radius;
+      })(),
     };
   });
   expect(styles.surfaceToken).not.toBe("");
   expect(styles.background).toBe("rgb(255, 255, 255)");
   expect(styles.fontFamily).toContain("Geist Variable");
   expect(styles.geistLoaded).toBe(true);
-  expect(styles.buttonRadius).toBe("10px");
+  expect(styles.radiusToken).not.toBe("0px");
+  expect(styles.buttonRadius).toBe(styles.radiusToken);
 });
 
 // The showcase comes from @graftwork/ui, so new components appear here on update.
