@@ -18,12 +18,45 @@ export async function openInTheme(page: Page, path: string, theme: Theme) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** axe with WCAG 2.2 A/AA. */
+/**
+ * Text colours the design system accepts below 4.5:1 in light and dark, to match
+ * Notion (`EXCEPTIONS` in @graftwork/tokens). Body, secondary and label text are
+ * never excused, and nothing is excused in high contrast. Don't add to this list:
+ * the design system decides the exceptions.
+ */
+const ACCEPTED_TEXT = ["--gw-color-text-tertiary", "--gw-color-text-placeholder"];
+const ACCEPTED_MINIMUM = 2.4;
+
+/** The accepted colours in the theme the page is showing now, as hex. Empty in high contrast. */
+async function acceptedTextColours(page: Page): Promise<string[]> {
+  return page.evaluate((names) => {
+    const root = document.documentElement;
+    const chosen = root.getAttribute("data-theme");
+    const highContrast = chosen ? chosen === "high-contrast" : window.matchMedia("(prefers-contrast: more)").matches;
+    if (highContrast) return [];
+    const styles = getComputedStyle(root);
+    return names.map((name) => styles.getPropertyValue(name).trim().toLowerCase()).filter(Boolean);
+  }, ACCEPTED_TEXT);
+}
+
+/** axe with WCAG 2.2 A/AA, apart from the design system's accepted text colours. */
 export async function expectNoAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
-  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  const accepted = await acceptedTextColours(page);
+  const violations = results.violations
+    .map((violation) => {
+      if (violation.id !== "color-contrast") return violation;
+      const nodes = violation.nodes.filter((node) => {
+        const data = node.any[0]?.data as { fgColor?: string; contrastRatio?: number } | undefined;
+        const excused = accepted.includes(data?.fgColor ?? "") && (data?.contrastRatio ?? 0) >= ACCEPTED_MINIMUM;
+        return !excused;
+      });
+      return { ...violation, nodes };
+    })
+    .filter((violation) => violation.nodes.length > 0);
+  expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
 }
 
 /** WCAG 1.4.10: the page never scrolls sideways. Polled, because charts resize a moment after the viewport. */
