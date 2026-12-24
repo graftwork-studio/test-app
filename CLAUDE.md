@@ -99,7 +99,7 @@ Where Figma and code differ:
 - **Slots:** Figma can't take a component as a property. `startAddon`, `endAddon`, `action`, `icon` and `showShortcut` show or hide a slot, and `startAddonText` and `endAddonText` hold its text. In code, pass the content itself (`shortcut`, `startAddon`, `action`). AppShell's `showSidebarEnd` is its `sidebarEnd` slot, AppShellHeader's `showActions` is its `actions` slot (edit its breadcrumb's text directly), and AuthLayout's `showBrand`, `showFooter` and `showAside` are `brand`, `footer` and `aside`. AppShell's `variant` and `state` are set on the Sidebar you pass in.
 - **Avatar:** `initials` come from `name` in code. Add a photo in Figma as an image fill; in code it's `src`.
 - **Breadcrumb:** `isCurrent` means the item has no `href` in code.
-- **Toast:** pass `title`, `description`, `variant` and `action` to `toast()`, with one `<Toaster />` in the app. A toast with an action stays until it's dismissed.
+- **Toast:** pass `title`, `description`, `variant` and `action` to `toast()`, with one `<Toaster />` in the app. Every toast goes after 8 seconds, including errors and toasts with an action, and pauses while hovered or focused. Don't put the only way to do something in a toast.
 - **Code only:** Slider's two-thumb range, BreadcrumbItem's `icon` and `menu`, and Tooltip's `placement`.
 - **Button:** Figma's `state` previews hover, focus and disabled. In code, disabled is `isDisabled` and the others come from interaction. Figma's icon properties are the icons you put inside the button.
 - **QrCode:** Figma shows a sample code; in code the modules are drawn from `value`. Its accessible name, `label`, is set in code.
