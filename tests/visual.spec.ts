@@ -5,6 +5,7 @@ import { expectNoSidewaysScroll, openInTheme, THEMES, WIDTHS } from "./helpers";
 const SCREENS = [
   { name: "home", path: "/" },
   { name: "chat", path: "/chat" },
+  { name: "project", path: "/projects/atlas" },
 ] as const;
 
 for (const screen of SCREENS) {
