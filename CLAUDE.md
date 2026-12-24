@@ -100,7 +100,7 @@ Where Figma and code differ:
 - **Avatar:** `initials` come from `name` in code. Add a photo in Figma as an image fill; in code it's `src`.
 - **Breadcrumb:** `isCurrent` means the item has no `href` in code.
 - **Toast:** pass `title`, `description`, `variant` and `action` to `toast()`, with one `<Toaster />` in the app. A toast with an action stays until it's dismissed.
-- **Code only:** Slider's two-thumb range and Tooltip's `placement`.
+- **Code only:** Slider's two-thumb range, BreadcrumbItem's `icon` and `menu`, and Tooltip's `placement`.
 - **Button:** Figma's `state` previews hover, focus and disabled. In code, disabled is `isDisabled` and the others come from interaction. Figma's icon properties are the icons you put inside the button.
 - **QrCode:** Figma shows a sample code; in code the modules are drawn from `value`. Its accessible name, `label`, is set in code.
 - **Set in code:** ToggleGroup's vertical `orientation` and `selectionMode`, Sidebar's `collapsible` behaviour (Figma shows `state`: expanded, collapsed) and CommandDialog, which is Command inside a modal.
@@ -120,7 +120,7 @@ The components already meet the standard. Keep it that way:
 
 - Every input has a visible label. Errors are text, linked to the field (pass `errorMessage` and `isInvalid`).
 - Headings go in order and every page has one `h1`.
-- Links are underlined (the default). Don't remove the underline.
+- Links are underlined (the default), except in breadcrumbs and menus. Don't remove the underline anywhere else.
 - Charts need a written `summary`.
 - Pages must work from 320px wide without sideways scrolling.
 
