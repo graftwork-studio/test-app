@@ -100,7 +100,7 @@ Where Figma and code differ:
 - **Avatar:** `initials` come from `name` in code. Add a photo in Figma as an image fill; in code it's `src`.
 - **Breadcrumb:** `isCurrent` means the item has no `href` in code.
 - **Toast:** pass `title`, `description`, `variant` and `action` to `toast()`, with one `<Toaster />` in the app. Every toast goes after 8 seconds, including errors and toasts with an action, and pauses while hovered or focused. Don't put the only way to do something in a toast.
-- **Code only:** Slider's two-thumb range, BreadcrumbItem's `icon` and `menu`, and Tooltip's `placement`.
+- **Code only:** Slider's two-thumb range, BreadcrumbItem's `icon` and `menu`, Tooltip's `placement`, and AppShell's `skipLinkLabel`. The root layout already has a skip link, so pass `skipLinkLabel={null}` to AppShell.
 - **Button:** Figma's `state` previews hover, focus and disabled. In code, disabled is `isDisabled` and the others come from interaction. Figma's icon properties are the icons you put inside the button.
 - **QrCode:** Figma shows a sample code; in code the modules are drawn from `value`. Its accessible name, `label`, is set in code.
 - **Set in code:** ToggleGroup's vertical `orientation` and `selectionMode`, Sidebar's `collapsible` behaviour (Figma shows `state`: expanded, collapsed) and CommandDialog, which is Command inside a modal.

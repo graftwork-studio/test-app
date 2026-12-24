@@ -184,7 +184,8 @@ export function ProjectScreen({ project }: { project: Project }) {
   return (
     // The app is in British English, so dates are typed day first whatever the browser's language.
     <DirectionProvider locale="en-GB">
-      <AppShell sidebar={<AppSidebar current={project.slug} />}>
+      {/* The root layout has the app's skip link, so AppShell doesn't add another. */}
+      <AppShell sidebar={<AppSidebar current={project.slug} />} skipLinkLabel={null}>
         <AppShellHeader
           actions={
             <>
