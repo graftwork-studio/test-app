@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { themeScript } from "@graftwork/ui";
+import { Toaster, themeScript } from "@graftwork/ui";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,6 +24,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
+        {/* The app's one toast region. Show a toast from anywhere with toast(). */}
+        <Toaster />
       </body>
     </html>
   );

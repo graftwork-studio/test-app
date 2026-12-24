@@ -11,13 +11,7 @@ import {
   TableRow,
 } from "@graftwork/ui";
 import { useState } from "react";
-
-const projects = [
-  { id: "1", name: "Atlas", owner: "Priya Shah", status: "Live", updated: "18 Nov 2026" },
-  { id: "2", name: "Beacon", owner: "Tom Okafor", status: "Draft", updated: "12 Nov 2026" },
-  { id: "3", name: "Cobalt", owner: "Lena Fischer", status: "Live", updated: "3 Nov 2026" },
-  { id: "4", name: "Delta", owner: "Sam Rivera", status: "Archived", updated: "28 Oct 2026" },
-];
+import { PROJECTS } from "../projects/data";
 
 export function ProjectsTable() {
   const [density, setDensity] = useState<TableDensity>("comfortable");
@@ -39,9 +33,9 @@ export function ProjectsTable() {
           <TableColumn>Status</TableColumn>
           <TableColumn>Updated</TableColumn>
         </TableHeader>
-        <TableBody items={projects}>
+        <TableBody items={PROJECTS}>
           {(project) => (
-            <TableRow>
+            <TableRow id={project.slug}>
               <TableCell>{project.name}</TableCell>
               <TableCell>{project.owner}</TableCell>
               <TableCell>{project.status}</TableCell>
