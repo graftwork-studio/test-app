@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@graftwork/ui':
-        specifier: 2.21.0
-        version: 2.21.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(redux@5.0.1)
+        specifier: 2.22.0
+        version: 2.22.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(redux@5.0.1)
       '@internationalized/date':
         specifier: 3.12.4
         version: 3.12.4
@@ -385,8 +385,8 @@ packages:
   '@graftwork/tokens@2.22.0':
     resolution: {integrity: sha512-OII/6x0+2rB7oqiB+ztGo106scn1K/scgUhBnSb0mzcBfbX9wgX9d3dxEGJneuYs3oYqGQtjI8OUMYHWCO044g==}
 
-  '@graftwork/ui@2.21.0':
-    resolution: {integrity: sha512-zeGOk1xW02HkjioMwLDT+dzPqXuKqEFso9HakvS2jVmpr/WvPkZIcpG9iodr22UMrv7aEVckkqX8vqqcWMDEWw==}
+  '@graftwork/ui@2.22.0':
+    resolution: {integrity: sha512-9RfPvg8C5ORS1+/wZS42cmz+xjekhbavQCfcbDn2mz2ByHIqZJj/QGBweINHw+qEIyOddJxSbC20BuHSs6nisg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -2470,7 +2470,7 @@ snapshots:
 
   '@graftwork/tokens@2.22.0': {}
 
-  '@graftwork/ui@2.21.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(redux@5.0.1)':
+  '@graftwork/ui@2.22.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(redux@5.0.1)':
     dependencies:
       '@fontsource-variable/geist': 5.3.1
       '@fontsource-variable/geist-mono': 5.3.1
