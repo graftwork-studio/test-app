@@ -19,7 +19,7 @@ Map Figma components to code by matching names. A Figma component called `Button
 | Input | `label`, `description`, `placeholder`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired` |
 | Select | same as Input; options are `SelectItem` |
 | Card | CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
-| Table | `density`: comfortable, compact · TableRow `tone`: none, info, success, warning, error · TableGroupRow |
+| Table | `density`: comfortable, compact · TableRow `tone`: none, info, success, warning, error · TableGroupRow `showToggle` |
 | ComparisonTable | `density`: comfortable, compact · ComparisonTableRow `changed` |
 | BarChart | `view`: chart, table · `orientation`: vertical, horizontal · `stacking`: none, stacked · `labels`: values, none, inside · `colourBy`: series, category · `negatives`: same, distinct · `highlight` · `icons` |
 | LineChart | `view`: chart, table · `curve`: smooth, linear, step · `points`: none, dots, values, names, icons · `colourBy`: series, category · `icons` |
@@ -79,7 +79,7 @@ Map Figma components to code by matching names. A Figma component called `Button
 | Trace | TraceLine `status`: default, running, error, pending, `title`, `description`, `showDescription` · TraceCollapsible `isExpanded`, `title` |
 | Calendar | `numberOfMonths`: 1, 2 · RangeCalendar `numberOfMonths`: 1, 2 · CalendarDay `state`: default, today, selected, rangeStart, rangeMiddle, rangeEnd, outside, unavailable, disabled, `day` |
 | DatePicker | `state`: default, open, invalid, disabled · `label`, `description`, `showDescription`, `value` · DateRangePicker has the same properties |
-| DataTable | `density`: comfortable, compact · `selectionMode`: none, multiple · `showFilter`, `showColumnToggle`, `showPagination`, `showDragHandle` |
+| DataTable | `density`: comfortable, compact · `selectionMode`: none, multiple · `showFilter`, `showFilterMenus`, `showColumnToggle`, `showPagination`, `showDragHandle` |
 | ContextMenu | `isOpen`, `triggerText` · items use DropdownMenuItem: `variant`: default, destructive, `shortcut`, `isDisabled` |
 | CodeBlock | `variant`: default, destructive · `size`: md, sm · `title`, `footer`, `showHeader`, `showFooter` · CodeBlockLine `variant`: default, added, removed, highlighted, `size`, `code`, `lineNumber`, `showLineNumber` |
 | AspectRatio | `ratio`: 1:1, 4:3, 16:9, 21:9 |
@@ -114,6 +114,7 @@ Where Figma and code differ:
 - **Charts:** `highlight` is a category value in code; in Figma it's a boolean that highlights an example bar or slice. `showTotal` shows `totalLabel` in the middle; in code, pass `totalLabel`. `rings` exists only in Figma: in code it comes from the number of series and rows. RadialChart's `max` is set in code. `icons` in code is an `icon` on each series; in Figma it's a boolean that shows the legend icons, which you swap on the instance. Tooltip options (`tooltipIndicator`, `tooltipLabel`, `tooltipTotal`) and `formatCategory` are code only.
 - **Code only:** DataTable's filtering, sorting and paging, and CodeBlock's syntax highlighting, wrapping and `startLine`.
 - **Column widths:** `width` on TableColumn and on DataTable columns is code only. ComparisonTable sets its own widths (32%, 34% and 34%), and Figma uses the same split.
+- **Wide tables:** `showFilterMenus` on Figma's DataTable means setting `filter` on columns in code. `showToggle` on Figma's TableGroupRow means passing `onExpandedChange` in code, or `isGroupCollapsible` on DataTable. `isPinned`, `isResizable` and `isHiddenByDefault` are code only. The work queue at `/queue` shows them all.
 - **DataTable reordering:** `showDragHandle` in Figma means passing `onReorder` in code. It's called with every row id in the new order. Columns can't be sorted while it's set.
 
 Use Figma variables by their token names. A fill bound to `text/secondary` is `text-text-secondary`.

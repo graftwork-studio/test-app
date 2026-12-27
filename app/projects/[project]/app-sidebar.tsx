@@ -12,9 +12,10 @@ import {
   SidebarMenuItem,
   ThemeToggle,
 } from "@graftwork/ui";
-import { FolderIcon, LayoutGridIcon, MessageCircleIcon } from "lucide-react";
+import { FolderIcon, InboxIcon, LayoutGridIcon, MessageCircleIcon } from "lucide-react";
 import { PROJECTS } from "../data";
 
+/** `current` is a project's slug, or "queue" for the work queue. */
 export function AppSidebar({ current }: { current: string }) {
   return (
     <Sidebar aria-label="Main">
@@ -28,6 +29,12 @@ export function AppSidebar({ current }: { current: string }) {
               <SidebarMenuButton href="/">
                 <LayoutGridIcon aria-hidden />
                 <span>All projects</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/queue" isActive={current === "queue"}>
+                <InboxIcon aria-hidden />
+                <span>Work queue</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>

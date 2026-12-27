@@ -279,6 +279,24 @@ for (const works of [true, false]) {
   });
 }
 
+test("task table: columns stay put when sorting and changing page", async ({ page }) => {
+  await openProject(page);
+  const headings = page.getByRole("columnheader");
+  const starts = () => headings.evaluateAll((all) => all.map((heading) => Math.round(heading.getBoundingClientRect().left)));
+  await expect(headings.first()).toHaveAttribute("data-column-width");
+  const before = await starts();
+
+  const task = page.getByRole("columnheader", { name: /^Task/ });
+  for (const direction of ["ascending", "descending"]) {
+    await task.click();
+    await expect(task).toHaveAttribute("aria-sort", direction);
+    expect(await starts()).toEqual(before);
+  }
+  await page.getByRole("navigation", { name: "Tasks pages" }).getByText("Next").click();
+  await expect(page.getByRole("row")).toHaveCount(3);
+  expect(await starts()).toEqual(before);
+});
+
 test("task table: search, sort, change page and hide a column", async ({ page }) => {
   await openProject(page);
   const search = page.getByRole("textbox", { name: "Find a task" });
