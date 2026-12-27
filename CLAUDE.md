@@ -19,7 +19,8 @@ Map Figma components to code by matching names. A Figma component called `Button
 | Input | `label`, `description`, `placeholder`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired` |
 | Select | same as Input; options are `SelectItem` |
 | Card | CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
-| Table | `density`: comfortable, compact |
+| Table | `density`: comfortable, compact · TableRow `tone`: none, info, success, warning, error · TableGroupRow |
+| ComparisonTable | `density`: comfortable, compact · ComparisonTableRow `changed` |
 | BarChart | `view`: chart, table · `orientation`: vertical, horizontal · `stacking`: none, stacked · `labels`: values, none, inside · `colourBy`: series, category · `negatives`: same, distinct · `highlight` · `icons` |
 | LineChart | `view`: chart, table · `curve`: smooth, linear, step · `points`: none, dots, values, names, icons · `colourBy`: series, category · `icons` |
 | AreaChart | `view`: chart, table · `curve`: smooth, linear, step · `stacking`: stacked, percent · `fill`: flat, gradient · `icons` |
@@ -43,7 +44,7 @@ Map Figma components to code by matching names. A Figma component called `Button
 | DropdownMenu | `selectionMode`: none, single · DropdownMenuItem `variant`: default, destructive, `isSelected`, `isDisabled`, `label`, `shortcut`, `showShortcut`, `hasSubmenu` |
 | Empty | `title`, `description`, `icon`, `action` |
 | InputGroup | same as Input, plus `startAddon`, `startAddonText`, `endAddon`, `endAddonText` |
-| Kbd | `children` |
+| Kbd | `variant`: default, on-primary · `symbol`: none, Enter, Command · `children` |
 | Label | `children` |
 | Pagination | a fixed example; `page` and `pageCount` are set in code |
 | Popover | `placement`: bottom, top · `PopoverTitle`, `PopoverText` |
@@ -66,7 +67,7 @@ Map Figma components to code by matching names. A Figma component called `Button
 | ButtonGroup | `orientation`: horizontal, vertical · `style`: buttons, text-and-separator |
 | NativeSelect | `size`: sm, md · `isInvalid`, `isDisabled` · `label`, `description`, `showDescription` |
 | ScrollArea | no Figma properties; `aria-label` and `children` are set in code |
-| Item | `variant`: default, outline, muted · `size`: md, sm, xs · `title`, `description`, `showMedia`, `showDescription`, `showActions` |
+| Item | `variant`: default, outline, muted · `size`: md, sm, xs · `isCurrent`, `title`, `description`, `showMedia`, `showDescription`, `showActions` |
 | Sidebar | `side`: left, right · `variant`: sidebar, floating, inset · `state`: expanded, collapsed · SidebarMenuButton `size`: sm, md, lg, `variant`: default, outline, `isActive`, `label`, `showLabel`, `icon` |
 | Command | `state`: results, empty · `placeholder` · CommandItem `isFocused`, `isDisabled`, `label`, `shortcut`, `showShortcut`, `icon` |
 | Message | `align`: start, end · `sender`, `time`, `showAvatar`, `showHeader`, `showFooter` |
@@ -95,6 +96,8 @@ Map Figma components to code by matching names. A Figma component called `Button
 Where Figma and code differ:
 
 - **Labels:** `label` on Checkbox, Radio and Switch is `children` in code. On Toggle, Badge, Kbd, Label and Tooltip, `children` is the text.
+- **Kbd:** `symbol` exists only in Figma, for `variant="on-primary"` inside primary buttons. In code, pass the key's name as `children`: Enter and Command show as symbols by themselves.
+- **Item:** the current item's icon is part-filled in code only. Set `isCurrent` on one item at a time, in a list beside a detail panel.
 - **Layers, not props:** `DialogTitle`, `SheetTitle`, `PopoverTitle`, `TabPanel` and similar are the matching code components. Accordion's `title` and `content` are AccordionTrigger and AccordionContent. Collapsible's `trigger` and `content` are CollapsibleTrigger and CollapsibleContent.
 - **Slots:** Figma can't take a component as a property. `startAddon`, `endAddon`, `action`, `icon` and `showShortcut` show or hide a slot, and `startAddonText` and `endAddonText` hold its text. In code, pass the content itself (`shortcut`, `startAddon`, `action`). AppShell's `showSidebarEnd` is its `sidebarEnd` slot, AppShellHeader's `showActions` is its `actions` slot (edit its breadcrumb's text directly), and AuthLayout's `showBrand`, `showFooter` and `showAside` are `brand`, `footer` and `aside`. AppShell's `variant` and `state` are set on the Sidebar you pass in.
 - **Avatar:** `initials` come from `name` in code. Add a photo in Figma as an image fill; in code it's `src`.
@@ -110,6 +113,7 @@ Where Figma and code differ:
 - **Newest components:** Figma's Direction is `DirectionProvider` in code. Carousel's `position`, InputOTP's `state` and `isOpen` on HoverCard, Menubar and NavigationMenu show states that come from interaction in code. Set `href`, `placement`, `maxLength`, `errorMessage`, `defaultSize`, `minSize`, `locale` and CarouselItem's `aria-label` in code.
 - **Charts:** `highlight` is a category value in code; in Figma it's a boolean that highlights an example bar or slice. `showTotal` shows `totalLabel` in the middle; in code, pass `totalLabel`. `rings` exists only in Figma: in code it comes from the number of series and rows. RadialChart's `max` is set in code. `icons` in code is an `icon` on each series; in Figma it's a boolean that shows the legend icons, which you swap on the instance. Tooltip options (`tooltipIndicator`, `tooltipLabel`, `tooltipTotal`) and `formatCategory` are code only.
 - **Code only:** DataTable's filtering, sorting and paging, and CodeBlock's syntax highlighting, wrapping and `startLine`.
+- **Column widths:** `width` on TableColumn and on DataTable columns is code only. ComparisonTable sets its own widths (32%, 34% and 34%), and Figma uses the same split.
 - **DataTable reordering:** `showDragHandle` in Figma means passing `onReorder` in code. It's called with every row id in the new order. Columns can't be sorted while it's set.
 
 Use Figma variables by their token names. A fill bound to `text/secondary` is `text-text-secondary`.
