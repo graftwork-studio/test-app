@@ -6,6 +6,8 @@ const SCREENS = [
   { name: "home", path: "/" },
   { name: "chat", path: "/chat" },
   { name: "project", path: "/projects/atlas" },
+  { name: "queue", path: "/queue" },
+  { name: "review", path: "/queue/REV-48213" },
 ] as const;
 
 for (const screen of SCREENS) {
