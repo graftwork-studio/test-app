@@ -311,3 +311,16 @@ test("the sidebar opens as a sheet on a phone and goes to another project", asyn
   await expect(page.getByRole("heading", { level: 1, name: "Cobalt" })).toBeVisible();
   await expect(page.getByText("No tasks yet")).toBeVisible();
 });
+
+test("one skip link goes past the sidebar to the project", async ({ page }) => {
+  await openProject(page);
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toHaveCount(1);
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main$/);
+  // The next Tab stop is in the content, not the sidebar.
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#main :focus")).toHaveCount(1);
+});
