@@ -19,8 +19,8 @@ Map Figma components to code by matching names. A Figma component called `Button
 | Input | `label`, `description`, `placeholder`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired` |
 | Select | same as Input; options are `SelectItem` |
 | Card | CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
-| Table | `density`: comfortable, compact · TableRow `tone`: none, info, success, warning, error · TableGroupRow `showToggle` |
-| ComparisonTable | `density`: comfortable, compact · ComparisonTableRow `changed` |
+| Table | TableRow `tone`: none, info, success, warning, error · TableGroupRow `showToggle` |
+| ComparisonTable | ComparisonTableRow `changed` |
 | BarChart | `view`: chart, table · `orientation`: vertical, horizontal · `stacking`: none, stacked · `labels`: values, none, inside · `colourBy`: series, category · `negatives`: same, distinct · `highlight` · `icons` |
 | LineChart | `view`: chart, table · `curve`: smooth, linear, step · `points`: none, dots, values, names, icons · `colourBy`: series, category · `icons` |
 | AreaChart | `view`: chart, table · `curve`: smooth, linear, step · `stacking`: stacked, percent · `fill`: flat, gradient · `icons` |
@@ -79,7 +79,7 @@ Map Figma components to code by matching names. A Figma component called `Button
 | Trace | TraceLine `status`: default, running, error, pending, `title`, `description`, `showDescription` · TraceCollapsible `isExpanded`, `title` |
 | Calendar | `numberOfMonths`: 1, 2 · RangeCalendar `numberOfMonths`: 1, 2 · CalendarDay `state`: default, today, selected, rangeStart, rangeMiddle, rangeEnd, outside, unavailable, disabled, `day` |
 | DatePicker | `state`: default, open, invalid, disabled · `label`, `description`, `showDescription`, `value` · DateRangePicker has the same properties |
-| DataTable | `density`: comfortable, compact · `selectionMode`: none, multiple · `showFilter`, `showFilterMenus`, `showColumnToggle`, `showPagination`, `showDragHandle` |
+| DataTable | `selectionMode`: none, multiple · `showFilter`, `showFilterMenus`, `showColumnToggle`, `showPagination`, `showDragHandle` |
 | ContextMenu | `isOpen`, `triggerText` · items use DropdownMenuItem: `variant`: default, destructive, `shortcut`, `isDisabled` |
 | CodeBlock | `variant`: default, destructive · `size`: md, sm · `title`, `footer`, `showHeader`, `showFooter` · CodeBlockLine `variant`: default, added, removed, highlighted, `size`, `code`, `lineNumber`, `showLineNumber` |
 | AspectRatio | `ratio`: 1:1, 4:3, 16:9, 21:9 |
