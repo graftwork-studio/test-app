@@ -15,9 +15,9 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@graftwork/ui": "2.20.0",
+    "@graftwork/ui": "2.22.0",
     "@internationalized/date": "3.12.4",
-    "lucide-react": "1.94.0",
+    "lucide-react": "1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -34,9 +34,9 @@
     "eslint": "9.39.5",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react-hooks": "7.1.1",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   }
 }
