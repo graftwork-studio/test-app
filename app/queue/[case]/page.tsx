@@ -63,7 +63,7 @@ export default async function ReviewPage({ params }: Props) {
           <BreadcrumbItem>{review.customer}</BreadcrumbItem>
         </Breadcrumb>
       </AppShellHeader>
-      <AppShellContent id="main" className="mx-auto w-full max-w-4xl gap-6">
+      <AppShellContent id="main" className="mx-auto w-full max-w-4xl gap-6 max-md:py-6">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl leading-heading font-semibold">{review.customer}</h1>
           <p className="text-text-secondary">

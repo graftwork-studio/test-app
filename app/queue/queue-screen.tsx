@@ -46,7 +46,7 @@ export function QueueScreen() {
           </Breadcrumb>
         </AppShellHeader>
 
-        <AppShellContent id="main" className="w-full gap-6">
+        <AppShellContent id="main" className="w-full gap-6 max-md:py-6">
           <div className="flex flex-col gap-1">
             <h1 className="text-2xl leading-heading font-semibold">Work queue</h1>
             <p className="text-text-secondary">Customer reviews, with the most urgent first.</p>
