@@ -20,6 +20,14 @@ The canary for the Graftwork design system, created from [`app-template`](https:
 2. **Turn on auto-merge:** Settings → General → **Allow auto-merge**, so Renovate can merge its own pull requests.
 3. **Create the label:** add an `update-snapshots` label.
 
+## See it online
+
+Vercel builds this app on every push, so nobody needs to run it on their own computer to look at it. `main` has one lasting link, and each pull request gets its own preview, linked in a comment from Vercel.
+
+- **Private:** every link asks for a Vercel login. In the Vercel project, Deployment Protection has to stay on **All Deployments**, because the default leaves the main link public.
+- **pnpm version:** the project sets `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the version in `package.json`.
+- **Plan:** Vercel's free Hobby plan, which is for personal or non-commercial use and can't build private repositories owned by an organisation. A business app, or a private repository, needs the Pro plan.
+
 ## Working on it
 
 ```bash
