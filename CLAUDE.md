@@ -2,6 +2,8 @@
 
 This app is built on the Graftwork design system. These rules apply to every change.
 
+The rules for decisions, approvals and merging are the same in every Graftwork repository. They live in [`CLAUDE.md` in `design-system`](https://github.com/graftwork-studio/design-system/blob/main/CLAUDE.md), under "Decisions and approvals" and "Pull requests and merging". Read them before you open a pull request. Above all, never merge one, including your own, without David's yes. The merge queue and the Claude review they mention are only in `design-system`.
+
 ## Build only with the design system
 
 - **Use `@graftwork/ui` components** for every control, card, table, chart and theme setting. Don't run `shadcn add` and don't write your own versions of components that exist there. If something is missing, say so: it gets added to `@graftwork/ui` in `graftwork-studio/design-system`, not here.
